@@ -1,0 +1,239 @@
+.pphone-frame {
+  background: #1a1a2e;
+  border-radius: 16px;
+  padding: 7px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.pphone-screen {
+  background: var(--color-background, #f8fafc);
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Status bar */
+.pphone-status {
+  background: var(--color-primary, #6366f1);
+  height: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  flex-shrink: 0;
+}
+
+.pphone-status-time {
+  font-size: 6px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.pphone-status-icons {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+}
+
+.pphone-status-icon {
+  width: 8px;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 1px;
+}
+
+.pphone-status-icon--med  { width: 6px; }
+.pphone-status-icon--sm   { width: 5px; }
+.pphone-status-icon--bright { background: rgba(255, 255, 255, 0.9); }
+
+/* Header */
+.pphone-header {
+  background: var(--color-primary, #6366f1);
+  padding: 7px 10px 9px;
+  flex-shrink: 0;
+}
+
+.pphone-header-title {
+  font-size: 11px;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 5px;
+}
+
+.pphone-search {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  height: 17px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  gap: 5px;
+}
+
+.pphone-search-icon {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  flex-shrink: 0;
+}
+
+.pphone-search-text {
+  height: 4px;
+  width: 44px;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 2px;
+}
+
+/* Tabs */
+.pphone-tabs {
+  display: flex;
+  background: white;
+  border-bottom: 1px solid var(--color-border, #e2e8f0);
+  flex-shrink: 0;
+}
+
+.pphone-tab {
+  flex: 1;
+  padding: 5px 0;
+  text-align: center;
+  font-size: 6.5px;
+  font-weight: 600;
+  color: #94a3b8;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.pphone-tab--active {
+  color: var(--color-primary, #6366f1);
+  border-bottom-color: var(--color-primary, #6366f1);
+}
+
+/* List */
+.pphone-list {
+  padding: 5px 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.pphone-list-item {
+  background: white;
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 7px;
+  padding: 5px 7px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.pphone-item-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.pphone-item-icon--primary-secondary {
+  background: linear-gradient(135deg, var(--color-primary, #6366f1), var(--color-secondary, #8b5cf6));
+}
+.pphone-item-icon--secondary-accent {
+  background: linear-gradient(135deg, var(--color-secondary, #8b5cf6), var(--color-accent, #ec4899));
+}
+.pphone-item-icon--accent-primary {
+  background: linear-gradient(135deg, var(--color-accent, #ec4899), var(--color-primary, #6366f1));
+}
+
+.pphone-item-text {
+  flex: 1;
+}
+
+.pphone-item-title {
+  height: 5px;
+  width: 70%;
+  background: var(--color-text, #1e293b);
+  border-radius: 2px;
+  margin-bottom: 3px;
+  opacity: 0.75;
+}
+
+.pphone-item-sub {
+  height: 4px;
+  width: 50%;
+  background: var(--color-border, #e2e8f0);
+  border-radius: 2px;
+}
+
+.pphone-item-badge {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-accent, #ec4899);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 6px;
+  font-weight: 700;
+  color: white;
+}
+
+/* FAB */
+.pphone-fab {
+  position: absolute;
+  bottom: 32px;
+  right: 9px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-accent, #ec4899);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 300;
+  color: white;
+  line-height: 1;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Bottom nav */
+.pphone-nav {
+  background: white;
+  border-top: 1px solid var(--color-border, #e2e8f0);
+  display: flex;
+  padding: 4px 0 5px;
+  flex-shrink: 0;
+}
+
+.pphone-nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.pphone-nav-icon {
+  width: 13px;
+  height: 13px;
+  border-radius: 4px;
+  background: var(--color-border, #e2e8f0);
+}
+
+.pphone-nav-icon--active {
+  background: var(--color-primary, #6366f1);
+}
+
+.pphone-nav-label {
+  font-size: 5.5px;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.pphone-nav-label--active {
+  color: var(--color-primary, #6366f1);
+}

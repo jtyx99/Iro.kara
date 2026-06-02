@@ -1,0 +1,74 @@
+.preview-typography {
+  background: var(--color-background, #ffffff);
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.pty-heading1 {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--color-primary, #6366f1);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.pty-heading2 {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-secondary, #8b5cf6);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.pty-rule {
+  border: none;
+  border-top: 1.5px solid var(--color-border, #e2e8f0);
+  margin: 2px 0;
+}
+
+.pty-body {
+  font-size: 10px;
+  color: var(--color-text, #1e293b);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.pty-highlight {
+  background: var(--color-accent, #ec4899);
+  color: white;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-weight: 600;
+}
+
+.pty-badges {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.pty-badge {
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: 700;
+  background: var(--color-primary, #6366f1);
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.pty-badge--secondary {
+  background: var(--color-secondary, #8b5cf6);
+}
+
+.pty-badge--accent {
+  background: var(--color-accent, #ec4899);
+}

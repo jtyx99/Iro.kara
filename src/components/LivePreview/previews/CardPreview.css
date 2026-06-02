@@ -1,0 +1,90 @@
+.preview-card {
+  background: var(--color-surface, #f8fafc);
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 12px;
+}
+
+.preview-card-header {
+  background: var(--color-primary, #6366f1);
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.preview-card-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  flex-shrink: 0;
+}
+
+.preview-card-header-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.preview-card-name {
+  height: 8px;
+  width: 70px;
+  background: rgba(255,255,255,0.7);
+  border-radius: 4px;
+}
+
+.preview-card-role {
+  height: 6px;
+  width: 50px;
+  background: rgba(255,255,255,0.4);
+  border-radius: 4px;
+}
+
+.preview-card-body {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.preview-card-line {
+  height: 6px;
+  background: var(--color-border, #e2e8f0);
+  border-radius: 3px;
+}
+
+.preview-card-line--full { width: 100%; }
+.preview-card-line--three-quarter { width: 75%; }
+.preview-card-line--half { width: 55%; }
+
+.preview-card-footer {
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-top: 1px solid var(--color-border, #e2e8f0);
+}
+
+.preview-card-tag {
+  padding: 2px 7px;
+  border-radius: 20px;
+  background: var(--color-secondary, #8b5cf6);
+  color: white;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.preview-card-btn {
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: none;
+  background: var(--color-accent, #ec4899);
+  color: white;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: default;
+}

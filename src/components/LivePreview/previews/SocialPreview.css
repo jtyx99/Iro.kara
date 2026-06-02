@@ -1,0 +1,139 @@
+.psocial {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ── Square post ── */
+.psocial-post {
+  aspect-ratio: 1;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 10px;
+}
+
+.psocial-grad {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    var(--color-primary, #6366f1) 0%,
+    var(--color-secondary, #8b5cf6) 100%
+  );
+}
+
+.psocial-decor-ring {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  border: 10px solid rgba(255, 255, 255, 0.12);
+  top: -18px;
+  right: -18px;
+}
+
+.psocial-decor-dot {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--color-accent, #ec4899);
+  opacity: 0.7;
+  top: 12px;
+  left: 12px;
+}
+
+.psocial-content {
+  position: relative;
+  z-index: 1;
+}
+
+.psocial-tag {
+  display: inline-block;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--color-accent, #ec4899);
+  color: white;
+  border-radius: 20px;
+  padding: 2px 7px;
+  margin-bottom: 5px;
+}
+
+.psocial-headline {
+  font-size: 13px;
+  font-weight: 800;
+  color: white;
+  line-height: 1.2;
+  margin-bottom: 6px;
+  letter-spacing: -0.02em;
+}
+
+.psocial-cta {
+  display: inline-flex;
+  align-items: center;
+  background: white;
+  color: var(--color-primary, #6366f1);
+  font-size: 7.5px;
+  font-weight: 700;
+  border-radius: 6px;
+  padding: 4px 9px;
+}
+
+/* ── Banner ad ── */
+.psocial-banner {
+  background: var(--color-background, #f8fafc);
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 8px;
+  padding: 7px 9px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.psocial-banner-thumb {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: linear-gradient(
+    135deg,
+    var(--color-secondary, #8b5cf6),
+    var(--color-accent, #ec4899)
+  );
+  flex-shrink: 0;
+}
+
+.psocial-banner-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.psocial-banner-title {
+  font-size: 8px;
+  font-weight: 700;
+  color: var(--color-text, #1e293b);
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.psocial-banner-sub {
+  font-size: 6.5px;
+  color: #94a3b8;
+}
+
+.psocial-banner-btn {
+  font-size: 7px;
+  font-weight: 700;
+  background: var(--color-primary, #6366f1);
+  color: white;
+  border-radius: 5px;
+  padding: 4px 8px;
+  flex-shrink: 0;
+}

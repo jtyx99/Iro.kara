@@ -1,0 +1,71 @@
+.palette-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.palette-editor-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.palette-count {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.swatches-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.add-color-btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
+  border: 2px dashed var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1.75rem;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-color-btn:hover:not(.add-color-btn--disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-alpha);
+}
+
+.add-color-btn--disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Quick-action toolbar */
+.palette-toolbar {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.palette-toolbar-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.gradient-btn-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  border: 1px solid rgba(0,0,0,0.1);
+}

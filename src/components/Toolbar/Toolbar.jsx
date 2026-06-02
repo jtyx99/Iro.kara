@@ -31,7 +31,9 @@ export default function Toolbar() {
         <div className="toolbar-wordmark">
           <span className="toolbar-wordmark-iro">Iro</span>
           <span className="toolbar-wordmark-dot">.</span>
-          <span className="toolbar-wordmark-kara">kara</span>
+          <ruby className="toolbar-wordmark-kara">
+            kara<rt>カラ</rt>
+          </ruby>
         </div>
       </div>
 

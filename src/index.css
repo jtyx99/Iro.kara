@@ -3,36 +3,40 @@
 }
 
 :root {
-  --primary: #6366f1;
-  --primary-alpha: rgba(99, 102, 241, 0.12);
-  --secondary: #8b5cf6;
-  --accent: #ec4899;
-  --danger: #ef4444;
+  /* ── Iro.kara colour tokens ── */
+  --primary:       #B5293A;                    /* beni-iro 紅色 — lacquer red   */
+  --primary-alpha: rgba(181, 41, 58, 0.08);
+  --secondary:     #2C2C3E;                    /* sumi 墨   — ink indigo        */
+  --accent:        #A8720A;                    /* kogane 金  — amber gold       */
+  --danger:        #B5293A;
 
-  --bg: #f1f5f9;
-  --surface: #ffffff;
-  --border: #e2e8f0;
-  --text: #1e293b;
-  --text-muted: #64748b;
+  --bg:            #F6F2EA;                    /* washi 和紙 — warm paper       */
+  --surface:       #FFFFFF;
+  --border:        #DDD8CE;                    /* hai 灰     — warm ash         */
+  --text:          #1C1C1E;                    /* sumi 墨    — deep ink         */
+  --text-muted:    #877B6F;                    /* warm taupe                    */
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  /* ── Typography ── */
+  --sans: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP',
+          system-ui, 'Segoe UI', sans-serif;
+  --mono: 'SFMono-Regular', ui-monospace, 'Cascadia Code', Consolas, monospace;
 
-  font: 14px/1.5 var(--sans);
+  font: 14px/1.6 var(--sans);
   color: var(--text);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0f172a;
-    --surface: #1e293b;
-    --border: #334155;
-    --text: #f1f5f9;
-    --text-muted: #94a3b8;
-    --primary-alpha: rgba(99, 102, 241, 0.2);
+    --bg:            #111110;                  /* urushi 漆   — lacquer black   */
+    --surface:       #1C1C1A;
+    --border:        #2E2E2A;
+    --text:          #F0EAE0;                  /* shiro 白    — warm white      */
+    --text-muted:    #7A736A;
+    --primary-alpha: rgba(181, 41, 58, 0.15);
   }
 }
 
@@ -45,69 +49,66 @@ body {
   min-height: 100vh;
 }
 
-h1, h2, h3 {
-  margin: 0;
-}
+h1, h2, h3 { margin: 0; }
+p { margin: 0; }
 
-p {
-  margin: 0;
-}
-
-/* Shared section title */
+/* ── Section label — woodblock-print style ── */
 .section-title {
-  font-size: 0.7rem;
-  font-weight: 700;
+  font-size: 0.65rem;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em;
   color: var(--text-muted);
   margin: 0;
 }
 
-/* Shared button styles */
+/* ── Shared button styles ── */
 .btn {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.45rem 0.9rem;
-  border-radius: 8px;
-  font-size: 0.85rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 4px;
+  font-size: 0.82rem;
   font-weight: 600;
   border: none;
   cursor: pointer;
-  transition: opacity 0.15s, box-shadow 0.15s, background 0.15s;
+  transition: opacity 0.15s, box-shadow 0.15s, background 0.15s, border-color 0.15s;
   white-space: nowrap;
+  letter-spacing: 0.01em;
 }
 
 .btn:disabled {
-  opacity: 0.5;
+  opacity: 0.4;
   cursor: not-allowed;
 }
 
 .btn-primary {
   background: var(--primary);
   color: white;
-  box-shadow: 0 1px 3px rgba(99, 102, 241, 0.3);
+  box-shadow: 0 1px 4px rgba(181, 41, 58, 0.25);
 }
 
 .btn-primary:hover:not(:disabled) {
-  opacity: 0.9;
-  box-shadow: 0 3px 8px rgba(99, 102, 241, 0.4);
+  opacity: 0.88;
+  box-shadow: 0 3px 10px rgba(181, 41, 58, 0.35);
 }
 
 .btn-success {
-  background: #22c55e !important;
-  box-shadow: 0 1px 3px rgba(34, 197, 94, 0.3) !important;
+  background: #2E8B57 !important;
+  box-shadow: 0 1px 3px rgba(46, 139, 87, 0.3) !important;
 }
 
 .btn-secondary {
   background: var(--surface);
   color: var(--text);
   border: 1px solid var(--border);
-  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
 }
 
 .btn-secondary:hover:not(:disabled) {
   background: var(--bg);
+  border-color: #c5bfb5;
 }
 
 .btn-outline {
@@ -118,6 +119,7 @@ p {
 
 .btn-outline:hover:not(:disabled) {
   border-color: var(--primary);
+  border-style: solid;
   color: var(--primary);
   background: var(--primary-alpha);
 }

@@ -14,7 +14,7 @@
   display: flex;
   align-items: center;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 4px;
   overflow: hidden;
   background: var(--surface);
   transition: border-color 0.15s;

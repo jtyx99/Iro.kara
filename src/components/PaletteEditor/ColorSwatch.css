@@ -9,7 +9,7 @@
 .color-swatch-block {
   width: 64px;
   height: 64px;
-  border-radius: 12px;
+  border-radius: 6px;
   border: 2px solid transparent;
   cursor: pointer;
   transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
@@ -37,11 +37,11 @@
 }
 
 .color-swatch-label {
-  font-size: 0.7rem;
-  font-weight: 600;
+  font-size: 0.65rem;
+  font-weight: 500;
   color: var(--text-muted);
-  letter-spacing: 0.05em;
-  font-family: monospace;
+  letter-spacing: 0.08em;
+  font-family: var(--mono);
 }
 
 .color-swatch-remove {

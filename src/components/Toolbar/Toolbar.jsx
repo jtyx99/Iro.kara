@@ -27,9 +27,14 @@ export default function Toolbar() {
   return (
     <header className="toolbar">
       <div className="toolbar-brand">
-        <span className="toolbar-icon">🎨</span>
-        <span className="toolbar-title">Palette Studio</span>
+        <span className="toolbar-kanji" aria-hidden="true">色</span>
+        <div className="toolbar-wordmark">
+          <span className="toolbar-wordmark-iro">Iro</span>
+          <span className="toolbar-wordmark-dot">.</span>
+          <span className="toolbar-wordmark-kara">kara</span>
+        </div>
       </div>
+
       <div className="toolbar-center">
         {editing ? (
           <input
@@ -37,7 +42,10 @@ export default function Toolbar() {
             value={nameInput}
             onChange={e => setNameInput(e.target.value)}
             onBlur={handleNameBlur}
-            onKeyDown={e => { if (e.key === 'Enter') handleNameBlur(); if (e.key === 'Escape') setEditing(false); }}
+            onKeyDown={e => {
+              if (e.key === 'Enter') handleNameBlur();
+              if (e.key === 'Escape') setEditing(false);
+            }}
             autoFocus
           />
         ) : (
@@ -47,6 +55,7 @@ export default function Toolbar() {
           </button>
         )}
       </div>
+
       <div className="toolbar-actions">
         {savedPalettes.length > 0 && (
           <select
@@ -64,7 +73,10 @@ export default function Toolbar() {
           </select>
         )}
         <button className="btn btn-secondary" onClick={newEmptyPalette}>New</button>
-        <button className={`btn btn-primary ${saved ? 'btn-success' : ''}`} onClick={handleSave}>
+        <button
+          className={`btn btn-primary ${saved ? 'btn-success' : ''}`}
+          onClick={handleSave}
+        >
           {saved ? '✓ Saved' : 'Save Palette'}
         </button>
       </div>

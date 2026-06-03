@@ -19,10 +19,30 @@ import SlideTwoColPreview from './previews/SlideTwoColPreview';
 import SlideDividerPreview from './previews/SlideDividerPreview';
 import SlideTimelinePreview from './previews/SlideTimelinePreview';
 
-// Other tabs
+// Dashboard
 import DashboardPreview from './previews/DashboardPreview';
+import KpiStripPreview from './previews/KpiStripPreview';
+import LineChartPreview from './previews/LineChartPreview';
+import DonutChartPreview from './previews/DonutChartPreview';
+import ActivityFeedPreview from './previews/ActivityFeedPreview';
+import SettingsPanelPreview from './previews/SettingsPanelPreview';
+
+// Social
 import SocialPreview from './previews/SocialPreview';
+import StoryPreview from './previews/StoryPreview';
+import TweetPreview from './previews/TweetPreview';
+import EmailHeaderPreview from './previews/EmailHeaderPreview';
+import ProductLaunchPreview from './previews/ProductLaunchPreview';
+import EventInvitePreview from './previews/EventInvitePreview';
+
+// Mobile App
 import MobilePreview from './previews/MobilePreview';
+import OnboardingPreview from './previews/OnboardingPreview';
+import ProfileScreenPreview from './previews/ProfileScreenPreview';
+import SettingsScreenPreview from './previews/SettingsScreenPreview';
+import ProductDetailPreview from './previews/ProductDetailPreview';
+import ChatPreview from './previews/ChatPreview';
+import NotificationsPreview from './previews/NotificationsPreview';
 
 import './LivePreview.css';
 
@@ -30,20 +50,14 @@ const SEMANTIC_NAMES = ['primary', 'secondary', 'accent', 'background', 'surface
 
 function buildCSSVars(colors) {
   const vars = {};
-  colors.forEach((hex, i) => {
-    vars[`--color-${i + 1}`] = hex;
-  });
-  SEMANTIC_NAMES.forEach((name, i) => {
-    if (colors[i]) vars[`--color-${name}`] = colors[i];
-  });
+  colors.forEach((hex, i) => { vars[`--color-${i + 1}`] = hex; });
+  SEMANTIC_NAMES.forEach((name, i) => { if (colors[i]) vars[`--color-${name}`] = colors[i]; });
   return vars;
 }
 
 const TABS = [
   {
-    key: 'ui',
-    label: 'UI Components',
-    switcher: 'chips',
+    key: 'ui', label: 'UI Components', switcher: 'chips',
     previews: [
       { label: 'Profile Card', component: CardPreview },
       { label: 'Buttons',      component: ButtonSetPreview },
@@ -56,9 +70,7 @@ const TABS = [
     ],
   },
   {
-    key: 'slides',
-    label: 'Slide Deck',
-    switcher: 'arrows',
+    key: 'slides', label: 'Slide Deck', switcher: 'multi-chips',
     previews: [
       { label: 'Title + Content', component: SlidePreview },
       { label: 'Stats',           component: SlideStatsPreview },
@@ -69,24 +81,37 @@ const TABS = [
     ],
   },
   {
-    key: 'dashboard',
-    label: 'Dashboard',
+    key: 'dashboard', label: 'Dashboard', switcher: 'multi-chips',
     previews: [
-      { label: 'Analytics', component: DashboardPreview },
+      { label: 'Overview',       component: DashboardPreview },
+      { label: 'KPI Strip',      component: KpiStripPreview },
+      { label: 'Line Chart',     component: LineChartPreview },
+      { label: 'Donut Chart',    component: DonutChartPreview },
+      { label: 'Activity Feed',  component: ActivityFeedPreview },
+      { label: 'Settings Panel', component: SettingsPanelPreview },
     ],
   },
   {
-    key: 'social',
-    label: 'Social',
+    key: 'social', label: 'Social', switcher: 'multi-chips',
     previews: [
-      { label: 'Marketing', component: SocialPreview },
+      { label: 'Post + Banner',    component: SocialPreview },
+      { label: 'Story',            component: StoryPreview },
+      { label: 'Tweet Card',       component: TweetPreview },
+      { label: 'Email Header',     component: EmailHeaderPreview },
+      { label: 'Product Launch',   component: ProductLaunchPreview },
+      { label: 'Event Invite',     component: EventInvitePreview },
     ],
   },
   {
-    key: 'mobile',
-    label: 'Mobile App',
+    key: 'mobile', label: 'Mobile App', switcher: 'multi-chips',
     previews: [
-      { label: 'App Screen', component: MobilePreview },
+      { label: 'Home Screen',   component: MobilePreview },
+      { label: 'Onboarding',    component: OnboardingPreview },
+      { label: 'Profile',       component: ProfileScreenPreview },
+      { label: 'Settings',      component: SettingsScreenPreview },
+      { label: 'Product Detail',component: ProductDetailPreview },
+      { label: 'Chat',          component: ChatPreview },
+      { label: 'Notifications', component: NotificationsPreview },
     ],
   },
 ];
@@ -94,26 +119,70 @@ const TABS = [
 export default function LivePreview() {
   const { state } = usePalette();
   const [activeTab, setActiveTab] = useState('ui');
+  // Single-select per tab (for 'chips')
   const [templateIndices, setTemplateIndices] = useState({});
+  // Multi-select per tab (for 'multi-chips'): null = All, array of indices = subset
+  const [multiSelections, setMultiSelections] = useState({});
+
   const cssVars = buildCSSVars(state.activePalette.colors);
-
   const tab = TABS.find(t => t.key === activeTab);
-  const templateIdx = templateIndices[activeTab] ?? 0;
-  const activeTemplate = tab.previews[templateIdx];
 
-  function setTemplateIdx(tabKey, idx) {
-    setTemplateIndices(prev => ({ ...prev, [tabKey]: idx }));
+  // ── Single-select helpers ──
+  const singleIdx = templateIndices[activeTab] ?? 0;
+
+  // ── Multi-select helpers ──
+  function isAllMode(tabKey) {
+    return !multiSelections[tabKey];
   }
 
-  function prevTemplate() {
-    setTemplateIdx(activeTab, (templateIdx - 1 + tab.previews.length) % tab.previews.length);
+  function getMultiIndices(tabKey) {
+    return multiSelections[tabKey] ?? [];
   }
 
-  function nextTemplate() {
-    setTemplateIdx(activeTab, (templateIdx + 1) % tab.previews.length);
+  function isMultiSelected(tabKey, idx) {
+    if (isAllMode(tabKey)) return false;
+    return getMultiIndices(tabKey).includes(idx);
   }
 
-  const hasSwitcher = !!tab.switcher;
+  function toggleTemplate(tabKey, idx, total) {
+    if (isAllMode(tabKey)) {
+      // Leaving All mode — select only this chip
+      setMultiSelections(prev => ({ ...prev, [tabKey]: [idx] }));
+      return;
+    }
+    const current = getMultiIndices(tabKey);
+    let next;
+    if (current.includes(idx)) {
+      next = current.filter(i => i !== idx);
+      if (next.length === 0) next = null; // back to All
+    } else {
+      next = [...current, idx].sort((a, b) => a - b);
+      if (next.length === total) next = null; // all picked = same as All
+    }
+    setMultiSelections(prev => ({ ...prev, [tabKey]: next }));
+  }
+
+  function selectAll(tabKey) {
+    setMultiSelections(prev => ({ ...prev, [tabKey]: null }));
+  }
+
+  // Resolve which previews to render
+  function getSelectedPreviews() {
+    if (tab.switcher === 'chips') {
+      return [{ ...tab.previews[singleIdx], key: singleIdx }];
+    }
+    if (tab.switcher === 'multi-chips') {
+      if (isAllMode(activeTab)) {
+        return tab.previews.map((p, i) => ({ ...p, key: i }));
+      }
+      return getMultiIndices(activeTab).map(i => ({ ...tab.previews[i], key: i }));
+    }
+    // No switcher — show all
+    return tab.previews.map((p, i) => ({ ...p, key: i }));
+  }
+
+  const selectedPreviews = getSelectedPreviews();
+  const isSingle = selectedPreviews.length === 1;
 
   return (
     <aside className="live-preview">
@@ -134,14 +203,14 @@ export default function LivePreview() {
         ))}
       </div>
 
-      {/* Template switcher — chips */}
+      {/* Single-select chip switcher */}
       {tab.switcher === 'chips' && (
         <div className="template-chips">
           {tab.previews.map((p, i) => (
             <button
               key={p.label}
-              className={`template-chip ${templateIdx === i ? 'template-chip--active' : ''}`}
-              onClick={() => setTemplateIdx(activeTab, i)}
+              className={`template-chip ${singleIdx === i ? 'template-chip--active' : ''}`}
+              onClick={() => setTemplateIndices(prev => ({ ...prev, [activeTab]: i }))}
             >
               {p.label}
             </button>
@@ -149,35 +218,41 @@ export default function LivePreview() {
         </div>
       )}
 
-      {/* Template switcher — arrows */}
-      {tab.switcher === 'arrows' && (
-        <div className="template-arrows">
-          <button className="template-arrow-btn" onClick={prevTemplate}>◀</button>
-          <span className="template-arrow-label">
-            <span className="template-arrow-count">{templateIdx + 1} / {tab.previews.length}</span>
-            <span className="template-arrow-name">{activeTemplate.label}</span>
-          </span>
-          <button className="template-arrow-btn" onClick={nextTemplate}>▶</button>
+      {/* Multi-select chip switcher */}
+      {tab.switcher === 'multi-chips' && (
+        <div className="template-chips">
+          <button
+            className={`template-chip template-chip--all ${isAllMode(activeTab) ? 'template-chip--active' : ''}`}
+            onClick={() => selectAll(activeTab)}
+          >
+            All
+          </button>
+          {tab.previews.map((p, i) => (
+            <button
+              key={p.label}
+              className={`template-chip ${isMultiSelected(activeTab, i) ? 'template-chip--active' : ''}`}
+              onClick={() => toggleTemplate(activeTab, i, tab.previews.length)}
+            >
+              {p.label}
+            </button>
+          ))}
         </div>
       )}
 
-      {/* Preview area */}
-      <div className="live-preview-wrapper" style={cssVars}>
-        {hasSwitcher ? (
-          <div className="preview-cell preview-cell--full">
-            <activeTemplate.component />
+      {/* Preview grid */}
+      <div
+        className={`live-preview-wrapper ${isSingle ? 'live-preview-wrapper--single' : ''}`}
+        style={cssVars}
+      >
+        {selectedPreviews.map(({ label, component: Component, key }) => (
+          <div
+            key={key}
+            className={`preview-cell ${isSingle ? 'preview-cell--full' : ''}`}
+          >
+            {!isSingle && <span className="preview-cell-label">{label}</span>}
+            <Component />
           </div>
-        ) : (
-          tab.previews.map(({ label, component: Component }) => (
-            <div
-              key={label}
-              className={`preview-cell ${tab.previews.length === 1 ? 'preview-cell--full' : ''}`}
-            >
-              <span className="preview-cell-label">{label}</span>
-              <Component />
-            </div>
-          ))
-        )}
+        ))}
       </div>
     </aside>
   );

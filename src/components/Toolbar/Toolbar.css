@@ -114,11 +114,14 @@
   flex-shrink: 0;
 }
 
-/* ── Theme toggle ── */
+/* ── Theme dropdown ── */
+.toolbar-theme-dropdown {
+  position: relative;
+}
+
 .toolbar-theme-btn {
   gap: 0.3rem;
   padding: 0.42rem 0.65rem;
-  min-width: 0;
 }
 
 .toolbar-theme-icon {
@@ -128,6 +131,61 @@
 
 .toolbar-theme-label {
   font-size: 0.78rem;
+}
+
+.toolbar-theme-caret {
+  font-size: 0.6rem;
+  opacity: 0.5;
+  margin-left: 0.1rem;
+}
+
+.toolbar-theme-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  list-style: none;
+  margin: 0;
+  padding: 0.25rem;
+  min-width: 130px;
+  z-index: 200;
+}
+
+.toolbar-theme-option {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 3px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.toolbar-theme-option:hover {
+  background: var(--bg);
+}
+
+.toolbar-theme-option--active {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.toolbar-theme-option--active::after {
+  content: '✓';
+  margin-left: auto;
+  font-size: 0.75rem;
+}
+
+.toolbar-theme-option-icon {
+  font-size: 0.9rem;
+  width: 1.1rem;
+  text-align: center;
 }
 
 .toolbar-select {

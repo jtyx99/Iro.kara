@@ -1,11 +1,23 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { usePalette } from '../../context/PaletteContext';
 import { useTheme, THEME_META } from '../../hooks/useTheme';
 import './Toolbar.css';
 
 export default function Toolbar() {
   const { state, dispatch, savedPalettes, savePalette, newEmptyPalette } = usePalette();
-  const { theme, cycleTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
+  const [themeOpen, setThemeOpen] = useState(false);
+  const themeRef = useRef(null);
+
+  useEffect(() => {
+    function handleClickOutside(e) {
+      if (themeRef.current && !themeRef.current.contains(e.target)) {
+        setThemeOpen(false);
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
   const [editing, setEditing] = useState(false);
   const [nameInput, setNameInput] = useState('');
   const [saved, setSaved] = useState(false);
@@ -74,14 +86,34 @@ export default function Toolbar() {
             ))}
           </select>
         )}
-        <button
-          className="btn btn-secondary toolbar-theme-btn"
-          onClick={cycleTheme}
-          title={`Theme: ${THEME_META[theme].label} — click to cycle`}
-        >
-          <span className="toolbar-theme-icon">{THEME_META[theme].icon}</span>
-          <span className="toolbar-theme-label">{THEME_META[theme].label}</span>
-        </button>
+        <div className="toolbar-theme-dropdown" ref={themeRef}>
+          <button
+            className="btn btn-secondary toolbar-theme-btn"
+            onClick={() => setThemeOpen(o => !o)}
+            aria-haspopup="listbox"
+            aria-expanded={themeOpen}
+          >
+            <span className="toolbar-theme-icon">{THEME_META[theme].icon}</span>
+            <span className="toolbar-theme-label">{THEME_META[theme].label}</span>
+            <span className="toolbar-theme-caret">▾</span>
+          </button>
+          {themeOpen && (
+            <ul className="toolbar-theme-menu" role="listbox">
+              {Object.entries(THEME_META).map(([key, { icon, label }]) => (
+                <li
+                  key={key}
+                  role="option"
+                  aria-selected={theme === key}
+                  className={`toolbar-theme-option${theme === key ? ' toolbar-theme-option--active' : ''}`}
+                  onClick={() => { setTheme(key); setThemeOpen(false); }}
+                >
+                  <span className="toolbar-theme-option-icon">{icon}</span>
+                  {label}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
         <button className="btn btn-secondary" onClick={newEmptyPalette}>New</button>
         <button
           className={`btn btn-primary ${saved ? 'btn-success' : ''}`}

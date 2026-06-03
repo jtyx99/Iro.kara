@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { usePalette } from '../../context/PaletteContext';
 import ColorSwatch from './ColorSwatch';
 import ColorInputPanel from './ColorInputPanel';
@@ -23,6 +24,22 @@ export default function PaletteEditor() {
     dispatch({ type: 'SET_COLORS_BULK', colors: generateRandom(colors.length) });
   }
 
+  // Keep a ref so the keydown listener always calls the latest handleRandom
+  const handleRandomRef = useRef(handleRandom);
+  useEffect(() => { handleRandomRef.current = handleRandom; });
+
+  useEffect(() => {
+    function onKeyDown(e) {
+      const tag = e.target.tagName;
+      if (e.code === 'Space' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) {
+        e.preventDefault();
+        handleRandomRef.current();
+      }
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
   function handleGradient() {
     const newColors = generateGradient(colors[0], colors[colors.length - 1], colors.length);
     dispatch({ type: 'SET_COLORS_BULK', colors: newColors });
@@ -37,8 +54,9 @@ export default function PaletteEditor() {
 
       {/* Quick-action toolbar */}
       <div className="palette-toolbar">
-        <button className="btn btn-outline btn-sm palette-toolbar-btn" onClick={handleRandom}>
+        <button className="btn btn-outline btn-sm palette-toolbar-btn has-tooltip" onClick={handleRandom}>
           ✦ Random
+          <span className="btn-tooltip">Randomise palette <kbd>Space</kbd></span>
         </button>
         <button
           className="btn btn-outline btn-sm palette-toolbar-btn"

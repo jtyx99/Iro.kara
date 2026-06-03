@@ -114,6 +114,22 @@
   flex-shrink: 0;
 }
 
+/* ── Theme toggle ── */
+.toolbar-theme-btn {
+  gap: 0.3rem;
+  padding: 0.42rem 0.65rem;
+  min-width: 0;
+}
+
+.toolbar-theme-icon {
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+.toolbar-theme-label {
+  font-size: 0.78rem;
+}
+
 .toolbar-select {
   background: var(--bg);
   border: 1px solid var(--border);

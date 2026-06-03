@@ -29,8 +29,9 @@
   text-rendering: optimizeLegibility;
 }
 
+/* System default — follow OS preference */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme]) {
     --bg:            #111110;                  /* urushi 漆   — lacquer black   */
     --surface:       #1C1C1A;
     --border:        #2E2E2A;
@@ -38,6 +39,26 @@
     --text-muted:    #7A736A;
     --primary-alpha: rgba(181, 41, 58, 0.15);
   }
+}
+
+/* Forced dark mode */
+:root[data-theme="dark"] {
+  --bg:            #111110;
+  --surface:       #1C1C1A;
+  --border:        #2E2E2A;
+  --text:          #F0EAE0;
+  --text-muted:    #7A736A;
+  --primary-alpha: rgba(181, 41, 58, 0.15);
+}
+
+/* Forced light mode — overrides any OS dark preference */
+:root[data-theme="light"] {
+  --bg:            #F6F2EA;
+  --surface:       #FFFFFF;
+  --border:        #DDD8CE;
+  --text:          #1C1C1E;
+  --text-muted:    #877B6F;
+  --primary-alpha: rgba(181, 41, 58, 0.08);
 }
 
 body {

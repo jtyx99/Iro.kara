@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { usePalette } from '../../context/PaletteContext';
+import { useTheme, THEME_META } from '../../hooks/useTheme';
 import './Toolbar.css';
 
 export default function Toolbar() {
   const { state, dispatch, savedPalettes, savePalette, newEmptyPalette } = usePalette();
+  const { theme, cycleTheme } = useTheme();
   const [editing, setEditing] = useState(false);
   const [nameInput, setNameInput] = useState('');
   const [saved, setSaved] = useState(false);
@@ -72,6 +74,14 @@ export default function Toolbar() {
             ))}
           </select>
         )}
+        <button
+          className="btn btn-secondary toolbar-theme-btn"
+          onClick={cycleTheme}
+          title={`Theme: ${THEME_META[theme].label} — click to cycle`}
+        >
+          <span className="toolbar-theme-icon">{THEME_META[theme].icon}</span>
+          <span className="toolbar-theme-label">{THEME_META[theme].label}</span>
+        </button>
         <button className="btn btn-secondary" onClick={newEmptyPalette}>New</button>
         <button
           className={`btn btn-primary ${saved ? 'btn-success' : ''}`}

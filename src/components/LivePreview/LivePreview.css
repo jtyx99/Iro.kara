@@ -49,6 +49,87 @@
   background: rgba(0, 0, 0, 0.03);
 }
 
+/* ── Chip switcher (UI Components) ── */
+.template-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.template-chip {
+  padding: 0.28rem 0.65rem;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+  white-space: nowrap;
+}
+
+.template-chip:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.template-chip--active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+  font-weight: 600;
+}
+
+/* ── Arrow switcher (Slide Deck) ── */
+.template-arrows {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.35rem 0.6rem;
+}
+
+.template-arrow-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  cursor: pointer;
+  padding: 0.1rem 0.25rem;
+  border-radius: 3px;
+  transition: color 0.12s, background 0.12s;
+  line-height: 1;
+}
+
+.template-arrow-btn:hover {
+  color: var(--primary);
+  background: var(--primary-alpha);
+}
+
+.template-arrow-label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.template-arrow-count {
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-family: var(--mono);
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+.template-arrow-name {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
 /* ── Preview grid ── */
 .live-preview-wrapper {
   display: grid;

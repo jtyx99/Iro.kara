@@ -1,0 +1,104 @@
+.ap-wrap {
+  background: var(--color-background, #f8fafc);
+  border: 1px solid var(--color-border, #e2e8f0);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.ap-section-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text, #1e293b);
+  opacity: 0.4;
+  margin-bottom: 10px;
+}
+
+.ap-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ── Alert base ── */
+.ap-alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border-left: 3px solid transparent;
+  background: var(--color-surface, #fff);
+  border: 1px solid var(--color-border, #e2e8f0);
+}
+
+.ap-alert--info    { border-left-color: var(--color-primary, #6366f1); }
+.ap-alert--success { border-left-color: #22c55e; }
+.ap-alert--warning { border-left-color: var(--color-accent, #f59e0b); }
+.ap-alert--danger  { border-left-color: var(--color-secondary, #ef4444); }
+
+.ap-icon-wrap {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ap-alert--info    .ap-icon-wrap { background: var(--color-primary, #6366f1);   color: white; }
+.ap-alert--success .ap-icon-wrap { background: #22c55e;                          color: white; }
+.ap-alert--warning .ap-icon-wrap { background: var(--color-accent, #f59e0b);    color: white; }
+.ap-alert--danger  .ap-icon-wrap { background: var(--color-secondary, #ef4444); color: white; }
+
+.ap-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.ap-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-text, #1e293b);
+  margin-bottom: 2px;
+}
+
+.ap-text {
+  font-size: 9px;
+  color: var(--color-text, #1e293b);
+  opacity: 0.55;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ap-action {
+  font-size: 9px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: none;
+  cursor: default;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.ap-alert--info    .ap-action { background: var(--color-primary, #6366f1);   color: white; }
+.ap-alert--success .ap-action { background: #22c55e;                          color: white; }
+.ap-alert--warning .ap-action { background: var(--color-accent, #f59e0b);    color: white; }
+.ap-alert--danger  .ap-action { background: var(--color-secondary, #ef4444); color: white; }
+
+.ap-close {
+  background: none;
+  border: none;
+  font-size: 9px;
+  color: var(--color-text, #1e293b);
+  opacity: 0.3;
+  cursor: default;
+  padding: 0 2px;
+  flex-shrink: 0;
+}

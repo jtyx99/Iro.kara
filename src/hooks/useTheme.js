@@ -30,5 +30,5 @@ export function useTheme() {
     });
   }
 
-  return { theme, cycleTheme };
+  return { theme, setTheme, cycleTheme };
 }
